@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    {% include 'includes/sidebar.html' %}
+
+    <div class="main">
+
+        {% include 'includes/navbar.html' %}
+
+        <div class="content">
+
+           <h1>Welcome to NexaAlarm 👋</h1>
+
+            <p>Your smart alarm assistant.</p>
+
+           <div class="card">
+    <i class="fa-solid fa-bell"></i>
+    <h2>{{ active_alarms }}</h2>
+    <p>Active Alarms</p>
+</div>
+
+                <div class="card">
+
+    <i class="fa-solid fa-stopwatch"></i>
+
+    <h2 id="stopwatchDisplay">00:00:00</h2>
+
+    <p>Stopwatch</p>
+
+    <div class="stopwatch-buttons">
+
+        <button id="startStopwatch" class="small-btn">
+            Start
+        </button>
+
+        <button id="pauseStopwatch" class="small-btn">
+            Pause
+        </button>
+
+        <button id="resetStopwatch" class="small-btn">
+            Reset
+        </button>
+
+    </div>
+
+</div>
+
+                <div class="card">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                    <h2>00:00</h2>
+                    <p>Countdown Timer</p>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <h2>12</h2>
+                    <p>World Clocks</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<audio id="alarmSound"></audio>
+
+{{ alarm_times|json_script:"alarm-data" }}
+
+{% endblock %}

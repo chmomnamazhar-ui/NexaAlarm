@@ -1,0 +1,564 @@
+/* ===========================
+   NexaAlarm Pro - Part 1
+===========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f172a;
+    color:#fff;
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar{
+    width:260px;
+    background:#111827;
+    border-right:1px solid rgba(255,255,255,.08);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:25px 20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:40px;
+}
+
+.logo i{
+    font-size:34px;
+    color:#3b82f6;
+}
+
+.logo h2{
+    font-size:28px;
+    color:#3b82f6;
+}
+
+.logo small{
+    color:#9ca3af;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.menu-item{
+    width:100%;
+    height:60px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:0 20px;
+    border-radius:12px;
+    transition:.3s;
+    color:white;
+    font-weight:500;
+}
+
+.menu-item i{
+    width:22px;
+    text-align:center;
+}
+
+.menu-item:hover{
+    background:#1f2937;
+}
+
+.menu-item.active{
+    background:#2563eb;
+}
+
+.sidebar{
+    width:260px;
+    background:#111827;
+    border-right:1px solid rgba(255,255,255,.08);
+    display:flex;
+    flex-direction:column;
+    padding:25px 20px;
+}
+
+.version{
+    color:#9ca3af;
+    line-height:1.7;
+}
+
+/* ================= Main ================= */
+
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.navbar{
+    height:80px;
+    background:#111827;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 35px;
+}
+
+.navbar-left h2{
+    font-size:30px;
+}
+
+.navbar-left p{
+    color:#9ca3af;
+    margin-top:4px;
+}
+
+.navbar-right{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.theme-btn{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    background:#1f2937;
+    color:#fff;
+    font-size:18px;
+}
+
+.clock-box{
+    background:#2563eb;
+    padding:12px 20px;
+    border-radius:12px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    font-size:20px;
+    font-weight:600;
+}
+
+/* ================= Content ================= */
+
+.content{
+    padding:40px;
+}
+
+.content h1{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.content p{
+    color:#9ca3af;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.06);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card i{
+    color:#3b82f6;
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+.card h2{
+    font-size:42px;
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#cbd5e1;
+}
+/* Alarm Form */
+
+.form-card{
+    max-width:700px;
+    background:#1d263b;
+    margin:auto;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+.form-card h1{
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:#9ea7b8;
+    margin-bottom:30px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input,
+.form-group select{
+
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#283349;
+    color:white;
+    font-size:16px;
+
+}
+
+.days{
+
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+    margin:20px 0;
+
+}
+
+.days label{
+
+    background:#283349;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.days label:hover{
+
+    background:#3b82f6;
+
+}
+
+.switch-group{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+}
+
+.switch-group input{
+
+    width:25px;
+    height:25px;
+
+}
+
+.save-btn{
+
+    width:100%;
+    padding:16px;
+    background:#3b82f6;
+    border:none;
+    color:white;
+    border-radius:14px;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:25px;
+    transition:.3s;
+
+}
+
+.save-btn:hover{
+
+    transform:translateY(-3px);
+    background:#2563eb;
+
+}
+.page-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.alarm-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+gap:20px;
+}
+
+.alarm-box{
+
+background:#1f2937;
+padding:25px;
+border-radius:20px;
+transition:.3s;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+
+}
+
+.alarm-box:hover{
+
+transform:translateY(-8px);
+
+}
+
+.alarm-top{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+
+}
+
+.badge{
+
+padding:6px 14px;
+border-radius:50px;
+font-size:13px;
+
+}
+
+.active{
+
+background:#22c55e;
+
+}
+
+.inactive{
+
+background:#ef4444;
+
+}
+
+.empty-box{
+
+text-align:center;
+padding:70px;
+
+}
+
+.empty-box i{
+
+margin-bottom:20px;
+color:#3b82f6;
+
+}
+.alarm-actions{
+
+display:flex;
+gap:10px;
+margin-top:20px;
+
+}
+
+.edit-btn,
+.delete-btn{
+
+flex:1;
+padding:12px;
+border-radius:10px;
+text-align:center;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.3s;
+
+}
+
+.edit-btn{
+
+background:#3b82f6;
+
+}
+
+.delete-btn{
+
+background:#ef4444;
+
+}
+
+.edit-btn:hover{
+
+background:#2563eb;
+
+}
+
+.delete-btn:hover{
+
+background:#dc2626;
+
+}
+.alarm-popup{
+
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.8);
+z-index:9999;
+
+}
+
+.popup-card{
+
+background:white;
+padding:50px;
+border-radius:20px;
+text-align:center;
+color:black;
+
+}
+
+.popup-card button{
+
+margin-top:20px;
+padding:15px 35px;
+font-size:18px;
+cursor:pointer;
+
+}
+/* ================= Stopwatch ================= */
+
+.stopwatch-buttons{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+}
+
+.small-btn{
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    background:#4f46e5;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+    transition:.3s;
+}
+
+.small-btn:hover{
+    background:#3730a3;
+}
+
+/* ================= Sidebar Improvements ================= */
+
+.sidebar{
+    width:250px;
+    background:#141b2d;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    border-right:1px solid rgba(255,255,255,.08);
+    padding:25px 18px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-top:20px;
+}
+
+.menu-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    height:56px;
+    padding:0 18px;
+    border-radius:14px;
+    color:#fff;
+    font-size:16px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.menu-item i{
+    width:24px;
+    text-align:center;
+    font-size:18px;
+}
+
+.menu-item:hover{
+    background:#2563eb;
+}
+
+.menu-item.active{
+    background:#3b82f6;
+}
+
+/* ================= Alarm Buttons ================= */
+
+.alarm-actions{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+}
+
+.edit-btn,
+.delete-btn{
+    flex:1;
+    padding:12px;
+    border-radius:12px;
+    text-align:center;
+    color:white;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.edit-btn{
+    background:#3b82f6;
+}
+
+.delete-btn{
+    background:#ef4444;
+}
+
+.edit-btn:hover{
+    background:#2563eb;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}My Alarms{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    {% include 'includes/sidebar.html' %}
+
+    <div class="main">
+
+        {% include 'includes/navbar.html' %}
+
+        <div class="content">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>⏰ My Alarms</h1>
+                    <p>Manage all your alarms</p>
+                </div>
+
+                <a href="{% url 'add_alarm' %}" class="save-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Alarm
+                </a>
+
+            </div>
+
+            {% if alarms %}
+
+            <div class="alarm-grid">
+
+                {% for alarm in alarms %}
+
+                <div class="alarm-box">
+
+                    <div class="alarm-top">
+
+                        <h1>{{ alarm.time|time:"h:i A" }}</h1>
+
+                        <a href="{% url 'toggle_alarm' alarm.id %}">
+
+    {% if alarm.is_active %}
+        <span class="badge active">
+            🟢 Active
+        </span>
+    {% else %}
+        <span class="badge inactive">
+            🔴 Disabled
+        </span>
+    {% endif %}
+
+</a>
+                    </div>
+
+                    <h3>{{ alarm.label }}</h3>
+
+                    <p>
+
+                    {% if alarm.repeat_monday %}Mon {% endif %}
+                    {% if alarm.repeat_tuesday %}Tue {% endif %}
+                    {% if alarm.repeat_wednesday %}Wed {% endif %}
+                    {% if alarm.repeat_thursday %}Thu {% endif %}
+                    {% if alarm.repeat_friday %}Fri {% endif %}
+                    {% if alarm.repeat_saturday %}Sat {% endif %}
+                    {% if alarm.repeat_sunday %}Sun {% endif %}
+
+                    </p>
+
+                    <small>
+                        Snooze: {{ alarm.snooze }} min
+                    </small>
+                    <div class="alarm-actions">
+
+    <a href="{% url 'edit_alarm' alarm.id %}" class="edit-btn">
+        <i class="fa-solid fa-pen"></i>
+        Edit
+    </a>
+
+    <a href="{% url 'delete_alarm' alarm.id %}"
+       class="delete-btn"
+       onclick="return confirm('Delete this alarm?')">
+
+        <i class="fa-solid fa-trash"></i>
+        Delete
+
+    </a>
+
+</div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-box">
+
+                <i class="fa-solid fa-bell-slash fa-4x"></i>
+
+                <h2>No alarms yet</h2>
+
+                <p>Create your first alarm.</p>
+
+                <a href="{% url 'add_alarm' %}" class="save-btn">
+                    Add First Alarm
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Alarm{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    {% include 'includes/sidebar.html' %}
+
+    <div class="main">
+
+        {% include 'includes/navbar.html' %}
+
+        <div class="content">
+
+            <div class="form-card">
+
+                <h1>Create New Alarm</h1>
+                <p class="subtitle">Never miss an important moment.</p>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label>Alarm Label</label>
+                        {{ form.label }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alarm Time</label>
+                        {{ form.time }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Snooze (Minutes)</label>
+                        {{ form.snooze }}
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ringtone</label>
+                        {{ form.ringtone }}
+                    </div>
+
+                    <div class="form-group switch-group">
+                        <label>Enable Alarm</label>
+                        {{ form.is_active }}
+                    </div>
+
+                    <h3>Repeat Days</h3>
+
+                    <div class="days">
+
+                        <label>{{ form.repeat_monday }} Mon</label>
+                        <label>{{ form.repeat_tuesday }} Tue</label>
+                        <label>{{ form.repeat_wednesday }} Wed</label>
+                        <label>{{ form.repeat_thursday }} Thu</label>
+                        <label>{{ form.repeat_friday }} Fri</label>
+                        <label>{{ form.repeat_saturday }} Sat</label>
+                        <label>{{ form.repeat_sunday }} Sun</label>
+
+                    </div>
+
+                    <button class="save-btn">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Alarm
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
